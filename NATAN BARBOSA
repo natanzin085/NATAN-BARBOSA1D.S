@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Template HTML Responsivo</title>
+  <meta name="description" content="Exemplo de página HTML moderna, responsiva e acessível." />
+  <style>
+    :root{--bg:#f7f7fb;--card:#ffffff;--accent:#2563eb;--muted:#555}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:var(--bg); color:#111; line-height:1.45}
+    header{background:linear-gradient(90deg,rgba(255,255,255,.6),rgba(255,255,255,.4));backdrop-filter:blur(6px);position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(0,0,0,.05)}
+    .container{max-width:1100px;margin:0 auto;padding:1rem}
+    nav{display:flex;align-items:center;gap:1rem;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:700}
+    .brand svg{width:36px;height:36px}
+    .menu{display:flex;gap:.75rem}
+    .menu a{padding:.5rem .7rem;border-radius:.45rem;text-decoration:none;color:var(--muted);font-weight:600}
+    .menu a:hover, .menu a:focus{background:rgba(0,0,0,.04);color:#000;outline:none}
+
+    /* botão hamburger para telas pequenas */
+    .hamburger{display:none;background:none;border:0;padding:.3rem;border-radius:.35rem}
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:1.5rem;align-items:center;padding:2.25rem 0}
+    .hero h1{font-size:clamp(1.4rem,2.6vw,2.2rem);margin:0 0 .5rem}
+    .hero p{color:var(--muted);margin:0 0 1rem}
+    .cta{display:inline-block;padding:.65rem 1rem;border-radius:.6rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}
+
+    .card{background:var(--card);padding:1rem;border-radius:12px;box-shadow:0 6px 18px rgba(20,20,40,.06);border:1px solid rgba(0,0,0,.03)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+    .feature{padding:1rem}
+    .feature h3{margin:.4rem 0 .3rem}
+    .muted{color:var(--muted)}
+
+    form{display:grid;gap:.6rem}
+    input,textarea,button,select{font:inherit;padding:.6rem;border-radius:8px;border:1px solid rgba(0,0,0,.08)}
+    textarea{min-height:100px}
+    .row{display:flex;gap:.6rem}
+
+    footer{padding:1.5rem 0;color:var(--muted)}
+
+    /* responsividade */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      .menu{display:none;}
+      .hamburger{display:inline-flex}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav aria-label="Navegação principal">
+        <div class="brand">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.2"/></svg>
+          Meu Site
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem">
+          <div class="menu" role="menubar">
+            <a href="#inicio" role="menuitem">Início</a>
+            <a href="#servicos" role="menuitem">Serviços</a>
+            <a href="#contato" role="menuitem">Contato</a>
+          </div>
+          <button class="hamburger" aria-expanded="false" aria-controls="mobile-menu" id="hamburger">☰</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="inicio" class="hero">
+      <div>
+        <h1>Um template HTML moderno — rápido e acessível</h1>
+        <p class="muted">Exemplo completo com estrutura semântica, CSS básico e pequenos scripts para interatividade. Use como ponto de partida para qualquer projeto.</p>
+        <a class="cta" href="#contato">Comece agora</a>
+        <div class="grid" aria-hidden="false">
+          <div class="card feature">
+            <h3>Responsivo</h3>
+            <p class="muted">Funciona bem em celular, tablet e desktop.</p>
+          </div>
+          <div class="card feature">
+            <h3>Acessível</h3>
+            <p class="muted">Marcação semântica e controles com aria-attributes.</p>
+          </div>
+          <div class="card feature">
+            <h3>Minimal</h3>
+            <p class="muted">CSS simples e fácil de customizar.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card" aria-labelledby="card-title">
+        <h2 id="card-title">Inscreva-se</h2>
+        <p class="muted">Receba novidades por email.</p>
+        <form id="newsletter" aria-label="Formulário de inscrição">
+          <label for="name">Nome</label>
+          <input id="name" name="name" type="text" placeholder="Seu nome" required />
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="seu@exemplo.com" required />
+
+          <button type="submit">Inscrever</button>
+        </form>
+      </aside>
+    </section>
+
+    <section id="servicos" style="margin-top:1.25rem">
+      <h2>O que fazemos</h2>
+      <p class="muted">Algumas ideias rápidas para começar seu site.</p>
+      <div class="grid" style="margin-top:.75rem">
+        <div class="card feature">
+          <h3>Design</h3>
+          <p class="muted">Interfaces limpas e usáveis.</p>
+        </div>
+        <div class="card feature">
+          <h3>Desenvolvimento</h3>
+          <p class="muted">Front-end e back-end modernos.</p>
+        </div>
+        <div class="card feature">
+          <h3>Hospedagem</h3>
+          <p class="muted">Deploy e operações simplificados.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" style="margin-top:1.25rem">
+      <h2>Contato</h2>
+      <div class="card" style="margin-top:.6rem">
+        <form id="contactForm">
+          <div class="row">
+            <div style="flex:1">
+              <label for="c-name">Nome</label>
+              <input id="c-name" name="c-name" required />
+            </div>
+            <div style="flex:1">
+              <label for="c-email">Email</label>
+              <input id="c-email" name="c-email" type="email" required />
+            </div>
+          </div>
+
+          <label for="c-msg">Mensagem</label>
+          <textarea id="c-msg" name="c-msg" required></textarea>
+
+          <div style="display:flex;gap:.6rem;align-items:center;margin-top:.5rem">
+            <button type="submit">Enviar</button>
+            <span class="muted">ou mande um email para <a href="mailto:oi@exemplo.com">oi@exemplo.com</a></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+        <small>© <span id="year"></span> Meu Site — Todos os direitos reservados</small>
+        <nav aria-label="Rodapé" style="display:flex;gap:.6rem">
+          <a href="#">Privacidade</a>
+          <a href="#">Termos</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // mobile menu toggle
+    const ham = document.getElementById('hamburger');
+    ham.addEventListener('click', ()=>{
+      let menu = document.querySelector('.menu');
+      if(window.getComputedStyle(menu).display === 'none'){
+        menu.style.display = 'flex';
+        ham.setAttribute('aria-expanded','true');
+      } else {
+        menu.style.display = 'none';
+        ham.setAttribute('aria-expanded','false');
+      }
+    });
+
+    // simple form handling (exemplo)
+    document.getElementById('newsletter').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = this.name.value.trim();
+      const email = this.email.value.trim();
+      if(!name || !email){
+        alert('Preencha nome e email.');
+        return;
+      }
+      // Aqui você chamaria uma API para enviar os dados
+      alert('Obrigado, ' + name + '! Inscrição recebida.');
+      this.reset();
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      // validação básica
+      const n = document.getElementById('c-name').value.trim();
+      const m = document.getElementById('c-msg').value.trim();
+      if(!n || !m){
+        alert('Por favor, preencha todos os campos.');
+        return;
+      }
+      alert('Mensagem enviada — obrigado, ' + n + '!');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
